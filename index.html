@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงานสินค้าคงเหลือ รวมบริษัท 09/12/2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f5f7fa; --card:#fff; --ink:#1a1d23; --dim:#6b7280; --dim2:#9aa3af;
+ --line:#e5e9ef; --line2:#f0f3f7; --zebra:#fafbfd;
+ --acc:#2563eb; --accbg:#eff5ff; --ok:#047857; --warn:#b45309; --bad:#dc2626;
+ --code:#7c3aed; --place:#0e7490; --lot:#1d4ed8; --size:#4d7c0f; --zoneC:#b45309;
+ --rowA:#fff; --rowB:#f6f8fb; --plA:#f2f6fb; --plB:#eaf1f8;
+ --col1:108px; --col2:104px; --col3:124px;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0f1115; --card:#171a21; --ink:#e8eaed; --dim:#9aa1ad; --dim2:#6b7280;
+ --line:#272b33; --line2:#1f232b; --zebra:#1b1f27;
+ --acc:#5b9cff; --accbg:#16233a; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+ --code:#c4b5fd; --place:#67e8f9; --lot:#93c5fd; --size:#bef264; --zoneC:#fcd34d;
+ --rowA:#171a21; --rowB:#1c2029; --plA:#1a212c; --plB:#1e2632;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Sarabun,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+button,input,select{font-family:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.hero{padding:16px 18px}
+.hero h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.hero .sub{font-size:12px;color:var(--dim);margin-top:3px}
+.hero .big{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+ display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.hero .big .v{font-size:27px;font-weight:700;line-height:1.1}
+.hero .big .u{font-size:12px;color:var(--dim);margin-left:4px;font-weight:400}
+.hero .big .side{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.hero .big .side div{text-align:right}
+.hero .big .side span{display:block;font-size:11px;color:var(--dim)}
+.hero .big .side b{font-size:15px;font-weight:600}
+</style>
+<div class="card hero">
+  <h1>รายงานสินค้าคงเหลือ รวมบริษัท 09/12/2569</h1>
+  <div class="sub">ข้อมูลวันที่ 09/12/2569 · ไฟล์ 20261209.xlsx</div>
+  <div class="big">
+    <div><div class="v num"><span id="gt">—</span><span class="u">กก.</span></div>
+      <span class="sub">คงเหลือรวม</span></div>
+    <div class="side">
+      <div><span>สินค้า</span><b class="num" id="gp">—</b></div>
+      <div><span>Lot</span><b class="num" id="gl">—</b></div>
+      <div><span>เคลื่อนไหว</span><b class="num" id="gm">—</b></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.tabs{display:flex;gap:6px;padding:10px 12px 0}
+.tab{padding:8px 15px;border-radius:9px 9px 0 0;font-size:13px;font-weight:600;
+ border:1px solid transparent;border-bottom:none;background:none;color:var(--dim);cursor:pointer}
+.tab.on{background:var(--accbg);color:var(--acc);border-color:var(--line)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;
+ padding:12px;border-top:1px solid var(--line)}
+.fl label{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.fl input,.fl select{width:100%;background:var(--bg);border:1px solid var(--line);
+ border-radius:9px;padding:9px 10px;font-size:14px;outline:none}
+.fl input:focus,.fl select:focus{border-color:var(--acc)}
+.pls{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.ch{padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:500;cursor:pointer;
+ border:1px solid var(--line);background:var(--card);color:var(--dim)}
+.ch.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+</style>
+<div class="card">
+  <div class="tabs">
+    <button class="tab on" id="t1">สรุปตามสินค้า</button>
+    <button class="tab" id="t2">รายการทั้งหมด</button>
+  </div>
+  <div class="fl">
+    <div><label for="q">ค้นหา</label><input id="q" type="search" placeholder="ชื่อ / รหัส / Lot"></div>
+    <div><label for="fz">โลเคชั่น</label><select id="fz"></select></div>
+    <div><label for="ff">บริษัท</label><select id="ff"></select></div>
+    <div><label for="fs">เรียงตาม</label><select id="fs">
+      <option value="qty">คงเหลือมากสุด</option>
+      <option value="name">ชื่อสินค้า</option>
+      <option value="code">รหัสสินค้า</option>
+    </select></div>
+  </div>
+  <div class="pls" id="pls"></div>
+</div>
+
+<style>
+/* ---- โครงคอลัมน์เดียวกันทุกชั้น ตัวเลขจึงตรงกันหมด ---- */
+.r{display:grid;grid-template-columns:1fr var(--col1) var(--col2) var(--col3);
+ gap:12px;align-items:baseline;padding:11px 14px}
+.r>.c{text-align:right;white-space:nowrap}
+.r>.t{min-width:0;overflow-wrap:anywhere}
+.hdr{font-size:10.5px;color:var(--acc);font-weight:700;text-transform:uppercase;
+ letter-spacing:.06em;padding-top:9px;padding-bottom:9px;
+ border-bottom:2px solid var(--acc);background:var(--accbg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details.p{border-bottom:1px solid var(--line)}
+details.p:last-of-type{border-bottom:none}
+details.p>summary>.r{padding:13px 14px;background:var(--rowA);
+ border-left:3px solid transparent}
+details.p:nth-of-type(even)>summary>.r{background:var(--rowB)}
+details.p[open]>summary>.r{border-left-color:var(--acc);background:var(--accbg)}
+details.p>summary:hover>.r{filter:brightness(.98)}
+.name{font-weight:700;font-size:14.5px}
+details.p[open]>summary .name{color:var(--acc)}
+.meta{font-size:11.5px;color:var(--dim);margin-top:3px}
+.meta .cd{color:var(--code);font-weight:600;
+ font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+.arw{display:inline-block;width:12px;color:var(--dim2);font-size:10px;margin-right:6px;
+ transition:transform .15s}
+details[open]>summary .arw{transform:rotate(90deg)}
+.v{font-weight:600;font-size:14px}
+.v.tot{font-weight:700;color:var(--ok);font-size:15px}
+.u{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.v.sz{font-weight:600;font-size:12.5px;color:var(--size)}
+.muted{color:var(--dim2)}
+
+details.w{border-top:1px solid var(--line)}
+details.w>summary>.r{padding-left:32px;background:var(--plA)}
+details.w:nth-of-type(even)>summary>.r{background:var(--plB)}
+details.w .name{font-size:13.5px;font-weight:600;color:var(--place)}
+.lots{background:var(--card)}
+.lots .r{padding-left:50px;border-top:1px solid var(--line2);font-size:13px;background:var(--rowA)}
+.lots .r:nth-of-type(even){background:var(--rowB)}
+.lot{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;
+ color:var(--lot);font-weight:600}
+.tag{display:inline-block;font-size:10.5px;border-radius:5px;padding:1px 7px;
+ margin:4px 4px 0 0;border:1px solid var(--line);color:var(--dim);background:var(--bg)}
+.tag.zn{color:var(--zoneC);border-color:var(--zoneC);background:transparent}
+.foot{display:flex;justify-content:space-between;padding:13px 14px;
+ border-top:2px solid var(--line);background:var(--accbg);font-weight:700}
+.none{padding:40px;text-align:center;color:var(--dim)}
+.ft{text-align:center;color:var(--dim2);font-size:11px;padding:6px 0 22px}
+
+/* ---- มือถือ: ยุบเหลือชื่อ + แถวตัวเลข 3 ช่อง ---- */
+@media (max-width:700px){
+  :root{--col1:0px;--col2:0px;--col3:0px}
+  .wrap{padding:10px}
+  .r{grid-template-columns:1fr;gap:0}
+  .r>.c{text-align:left;display:inline-block;min-width:31%}
+  .r>.c:nth-of-type(3){text-align:right;float:right}
+  .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+   margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+  .cells>div:last-child{text-align:right}
+  .cells .lb{display:block;font-size:10px;color:var(--dim);text-transform:uppercase}
+  .hdr{display:none}
+  .lots .r{padding-left:30px}
+  details.w>summary>.r{padding-left:22px}
+}
+@media (min-width:701px){ .cells{display:contents} .cells .lb{display:none} }
+</style>
+
+<div class="box" id="view"></div>
+<div class="ft">สร้างเมื่อ 09/12/2026 11:02 น. · อัปเดตอัตโนมัติจากไฟล์สต๊อกล่าสุด</div>
+</div>
+
+<script id="data" type="application/json">{"rows": [{"code": "1-CCR0025-CN-74", "name": "CALCIUM CHLORIDE 74% (25 KG/BAG)", "firm": "DGN", "lot": "JX2026", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "25 KG/BAG", "size": 25.0, "cword": "ถุง", "cnt": 1655.0, "qty": 41375.0, "in": 0.0, "out": 0.0}, {"code": "1-CHC0040-CN-65GN", "name": "CALCIUM HYPOCHLORITE 65% GRANULAR MIX (40 KG/DRUM)", "firm": "FD", "lot": "T20261021A85", "place": "โรงงานบางกระเจ้า", "zone": "FCBU1", "unit": "40 KG/DRUM", "size": 40.0, "cword": "ถัง", "cnt": 190.0, "qty": 7600.0, "in": 0.0, "out": 6400.0}, {"code": "1-CHC0040-CN-65PD", "name": "CALCIUM HYPOCHLORITE 65% POWDER (40 KG/DRUM)", "firm": "FD", "lot": "T20261021A85", "place": "โรงงานบางกระเจ้า", "zone": "FCBU1", "unit": "40 KG/DRUM", "size": 40.0, "cword": "ถัง", "cnt": 302.0, "qty": 12080.0, "in": 0.0, "out": 120.0}, {"code": "1-CHC0050-CN-65PD", "name": "CALCIUM HYPOCHLORITE 65% POWDER (50 KG/DRUM)", "firm": "FD", "lot": "T20260401A56", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "50 KG/DRUM", "size": 50.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 300.0}, {"code": "1-NTA-LO0000-KR-68-TANK", "name": "NITRIC ACID 68%", "firm": "DGN", "lot": "260709-01S", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 8770.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO0000-KR-68-TANK", "name": "NITRIC ACID 68%", "firm": "DGN", "lot": "260720-01S", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 45820.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO0280-KR-68", "name": "NITRIC ACID 68% (280 KG/DRUM)", "firm": "DGN", "lot": "260518-01T", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "280 KG/DRUM", "size": 280.0, "cword": "ถัง", "cnt": 179.0, "qty": 50120.0, "in": 0.0, "out": 1960.0}, {"code": "1-NTA-LO35-KR-68", "name": "NITRIC ACID 68% (35 KG/DRUM)", "firm": "CL", "lot": "260831-01C", "place": "โรงงานบางกระเจ้า", "zone": "FCBU2", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 93.0, "qty": 3255.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO35-KR-68", "name": "NITRIC ACID 68% (35 KG/DRUM)", "firm": "DGN", "lot": "260831-01C", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 162.0, "qty": 5670.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO35-KR-68", "name": "NITRIC ACID 68% (35 KG/DRUM)", "firm": "DGN", "lot": "260912-01C", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 88.0, "qty": 3080.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO35-KR-68", "name": "NITRIC ACID 68% (35 KG/DRUM)", "firm": "DGN", "lot": "260919-01C", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 640.0, "qty": 22400.0, "in": 0.0, "out": 0.0}, {"code": "1-NTA-LO35-KR-68", "name": "NITRIC ACID 68% (35 KG/DRUM)", "firm": "DGN", "lot": "260831-01C", "place": "โรงงานบางกระเจ้า", "zone": "FCBU1", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 185.0, "qty": 6475.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE)", "firm": "CL", "lot": "MPA01-20260616", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 1620.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE)", "firm": "CL", "lot": "45CS2604008", "place": "โรงงานบางกระเจ้า", "zone": "FCBU2", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 780.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-CN-TANK", "name": "PHOSPHORIC ACID 85% (FOOD GRADE)", "firm": "CL", "lot": "WFPPA26-Z6-0910", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 8570.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-KR-TG", "name": "PHOSPHORIC ACID 85%", "firm": "DGN", "lot": "P24-260515-01", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 290.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-TW-TG", "name": "PHOSPHORIC ACID 85%", "firm": "DGN", "lot": "20260716", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 510.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0000-TW-TG", "name": "PHOSPHORIC ACID 85%", "firm": "DGN", "lot": "ALC/PA0922", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 1100.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "CL", "lot": "MPA02-20260513", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 9.0, "qty": 315.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "CL", "lot": "WFPPA26-Z6-0347", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 20.0, "qty": 700.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "CL", "lot": "WFPPA26-Z6-0809", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 723.0, "qty": 25305.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "CL", "lot": "WFPPA26-Z6-0910", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 466.0, "qty": 16310.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "DGN", "lot": "MPA01-20260616", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 1.0, "qty": 35.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA0035-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (35 KG/DRUM)", "firm": "DGN", "lot": "WFPPA26-Z6-0910", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 350.0}, {"code": "1-PPA0035-KR-TG", "name": "PHOSPHORIC ACID 85% (35 KG/DRUM)", "firm": "CL", "lot": "P24-260515-01", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 24.0, "qty": 840.0, "in": 840.0, "out": 0.0}, {"code": "1-PPA0035-KR-TG", "name": "PHOSPHORIC ACID 85% (35 KG/DRUM)", "firm": "DGN", "lot": "P24-260515-01", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "35 KG/DRUM", "size": 35.0, "cword": "ถัง", "cnt": 33.0, "qty": 1155.0, "in": 0.0, "out": 980.0}, {"code": "1-PPA0330-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (330 KG/DRUM)", "firm": "DGN", "lot": "MPA01-20260616", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "330 KG/DRUM", "size": 330.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 2970.0}, {"code": "1-PPA0330-KR-TG", "name": "PHOSPHORIC ACID 85% (330 KG/DRUM)", "firm": "DGN", "lot": "26FLT-SL0522", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "330 KG/DRUM", "size": 330.0, "cword": "ถัง", "cnt": 127.0, "qty": 41910.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1000-KR-TG", "name": "PHOSPHORIC ACID 85% (1,000 KG/DRUM)", "firm": "CL", "lot": "P24-260515-01", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,000 KG/DRUM", "size": 1000.0, "cword": "ถัง", "cnt": 1.0, "qty": 1000.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1500-TW-TG", "name": "PHOSPHORIC ACID 85% (1,500KG/DRUM)", "firm": "DGN", "lot": "ALC/PA0922", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,500KG/DRUM", "size": 1500.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 9000.0}, {"code": "1-PPA1650-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (1,650 KG/DRUM)", "firm": "CL", "lot": "45CS2604008", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 1.0, "qty": 1650.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (1,650 KG/DRUM)", "firm": "CL", "lot": "45CX2610091", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 38.0, "qty": 62700.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (1,650 KG/DRUM)", "firm": "CL", "lot": "MPA01-20260616", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 1.0, "qty": 1650.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-CN-FG", "name": "PHOSPHORIC ACID 85% (FOOD GRADE) (1,650 KG/DRUM)", "firm": "CL", "lot": "WFPPA26-Z6-0910", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 119.0, "qty": 196350.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-KR-TG", "name": "PHOSPHORIC ACID 85% (1,650 KG/DRUM)", "firm": "DGN", "lot": "P24-260515-01", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 10.0, "qty": 16500.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-TW-TG", "name": "PHOSPHORIC ACID 85% (1,650 KG/DRUM)", "firm": "DGN", "lot": "20260716", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 11.0, "qty": 18150.0, "in": 0.0, "out": 0.0}, {"code": "1-PPA1650-TW-TG", "name": "PHOSPHORIC ACID 85% (1,650 KG/DRUM)", "firm": "DGN", "lot": "ALC/PA1020", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1,650 KG/DRUM", "size": 1650.0, "cword": "ถัง", "cnt": 12.0, "qty": 19800.0, "in": 0.0, "out": 0.0}, {"code": "1-PTH0000-KR-48", "name": "POTASSIUM HYDROXIDE 48%", "firm": "CL", "lot": "251127 001-014", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 1290.0, "in": 0.0, "out": 0.0}, {"code": "1-PTH0280-KR-48", "name": "POTASSIUM HYDROXIDE 48% (280 KG/DRUM)", "firm": "CL", "lot": "260518 001-080", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "280 KG/DRUM", "size": 280.0, "cword": "ถัง", "cnt": 26.0, "qty": 7280.0, "in": 0.0, "out": 2800.0}, {"code": "1-PTH1490-KR-48", "name": "POTASSIUM HYDROXIDE 48% (1490 KG/DRUM)", "firm": "CL", "lot": "260213 095-108", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1490 KG/DRUM", "size": 1490.0, "cword": "ถัง", "cnt": 3.0, "qty": 4470.0, "in": 0.0, "out": 0.0}, {"code": "1-PTH1490-KR-48", "name": "POTASSIUM HYDROXIDE 48% (1490 KG/DRUM)", "firm": "CL", "lot": "260415-260420", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1490 KG/DRUM", "size": 1490.0, "cword": "ถัง", "cnt": 14.0, "qty": 20860.0, "in": 0.0, "out": 0.0}, {"code": "1-PTH1490-KR-48", "name": "POTASSIUM HYDROXIDE 48% (1490 KG/DRUM)", "firm": "CL", "lot": "260507 001-014", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "1490 KG/DRUM", "size": 1490.0, "cword": "ถัง", "cnt": 14.0, "qty": 20860.0, "in": 0.0, "out": 0.0}, {"code": "1-SDC0025-CN", "name": "SODIUM CHLORATE (25 KG/BAG)", "firm": "DGN", "lot": "AP2025046", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "25 KG/BAG", "size": 25.0, "cword": "ถุง", "cnt": 21.0, "qty": 525.0, "in": 0.0, "out": 0.0}, {"code": "1-SDC0025-CN", "name": "SODIUM CHLORATE (25 KG/BAG)", "firm": "DGN", "lot": "AP2025048", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "25 KG/BAG", "size": 25.0, "cword": "ถุง", "cnt": 14.0, "qty": 350.0, "in": 0.0, "out": 0.0}, {"code": "1-SDC0025-CN", "name": "SODIUM CHLORATE (25 KG/BAG)", "firm": "DGN", "lot": "AP2026002", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "25 KG/BAG", "size": 25.0, "cword": "ถุง", "cnt": 3.0, "qty": 75.0, "in": 0.0, "out": 0.0}, {"code": "1-TCA0020-CN-PD", "name": "TRICHLORO ISOCYANURIC ACID 90% POWDER (20 KG/DRUM)", "firm": "BQC", "lot": "T20260324A51", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "20 KG/DRUM", "size": 20.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 1500.0}, {"code": "1-TCA0020-CN-PD", "name": "TRICHLORO ISOCYANURIC ACID 90% POWDER (20 KG/DRUM)", "firm": "CL", "lot": "T20260324A51", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "20 KG/DRUM", "size": 20.0, "cword": "ถัง", "cnt": 164.0, "qty": 3280.0, "in": 0.0, "out": 0.0}, {"code": "1-TCA0050-CN-GN", "name": "TRICHLORO ISOCYANURIC ACID 90% GRANULAR (50 KG/DRUM)", "firm": "CL", "lot": "CK261102", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "50 KG/DRUM", "size": 50.0, "cword": "ถัง", "cnt": 876.0, "qty": 43800.0, "in": 0.0, "out": 0.0}, {"code": "1-TCA0050-CN-PD", "name": "TRICHLORO ISOCYANURIC ACID 90% POWDER (50 KG/DRUM)", "firm": "CL", "lot": "CK261102", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "50 KG/DRUM", "size": 50.0, "cword": "ถัง", "cnt": 703.0, "qty": 35150.0, "in": 0.0, "out": 0.0}, {"code": "1-TCA0050-CN-PD", "name": "TRICHLORO ISOCYANURIC ACID 90% POWDER (50 KG/DRUM)", "firm": "DGN", "lot": "CK261102", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "50 KG/DRUM", "size": 50.0, "cword": "ถัง", "cnt": 0.0, "qty": 0.0, "in": 0.0, "out": 5000.0}, {"code": "1-TCA0050-CN-TL", "name": "TRICHLORO ISOCYANURIC ACID 90% TABLET 200G", "firm": "CL", "lot": "CK260910", "place": "โรงงานบางกระเจ้า", "zone": "", "unit": "", "size": null, "cword": "", "cnt": null, "qty": 2700.0, "in": 0.0, "out": 0.0}]}</script>
+<script>
+const RAW = JSON.parse(document.getElementById('data').textContent).rows;
+const $ = s => document.querySelector(s);
+const fmt = n => (Math.round(n*100)/100).toLocaleString('th-TH');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tab = 1, place = '';
+const FC = ['#2563eb','#c2410c','#047857','#7c3aed','#be185d','#0891b2'];
+const FIRMS = [...new Set(RAW.map(r=>r.firm))].sort();
+const firmColor = f => FC[FIRMS.indexOf(f) % FC.length];
+const firmTagInline = f => `<b style="color:${firmColor(f)};font-weight:600">${esc(f)}</b>`;
+const firmTag = f => `<span class="tag" style="color:${firmColor(f)};border-color:${firmColor(f)};background:transparent">${esc(f)}</span>`;
+
+function opts(el, vals){
+  el.innerHTML = '<option value="">ทั้งหมด</option>' +
+    vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+}
+opts($('#fz'), [...new Set(RAW.map(r=>r.zone).filter(Boolean))].sort());
+opts($('#ff'), [...new Set(RAW.map(r=>r.firm))].sort());
+
+const PLACES = [...new Set(RAW.map(r=>r.place))];
+$('#pls').innerHTML = [['','ทุกสถานที่'], ...PLACES.map(p=>[p,p])]
+  .map(([v,l],i)=>`<button class="ch${i?'':' on'}" data-p="${esc(v)}">${esc(l)}</button>`).join('');
+$('#pls').onclick = e => {
+  const b = e.target.closest('.ch'); if(!b) return;
+  place = b.dataset.p;
+  [...$('#pls').children].forEach(x=>x.classList.toggle('on', x===b));
+  render();
+};
+
+function rows(){
+  const q=$('#q').value.trim().toLowerCase(), z=$('#fz').value, f=$('#ff').value, s=$('#fs').value;
+  const out = RAW.filter(r =>
+    (!place||r.place===place) && (!z||r.zone===z) && (!f||r.firm===f) &&
+    (!q || r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) || r.lot.toLowerCase().includes(q)));
+  out.sort((a,b)=> s==='qty' ? b.qty-a.qty
+    : s==='name' ? a.name.localeCompare(b.name,'th') : a.code.localeCompare(b.code,'th'));
+  return out;
+}
+
+const cells = (sz, cnt, tot) => `<div class="cells">
+  <div><span class="lb">ขนาด</span><div class="c v sz">${sz}</div></div>
+  <div><span class="lb">จำนวน</span><div class="c v num">${cnt}</div></div>
+  <div><span class="lb">รวม</span><div class="c v tot num">${tot}<span class="u">กก.</span></div></div></div>`;
+
+const HEAD = `<div class="r hdr"><div class="t">รายการ</div>
+  <div class="c">ขนาดบรรจุ</div><div class="c">จำนวน</div><div class="c">รวม (กก.)</div></div>`;
+
+function viewGroup(list){
+  if(!list.length) return '<div class="none">ไม่พบรายการตามเงื่อนไขที่เลือก</div>';
+  const m = new Map();
+  for(const r of list){
+    const k = r.name+'||'+r.code;
+    if(!m.has(k)) m.set(k,{name:r.name,code:r.code,unit:'',qty:0,cnt:0,cw:'',firms:new Set(),pl:new Map()});
+    const p=m.get(k); p.qty+=r.qty; p.firms.add(r.firm);
+    if(r.unit&&!p.unit)p.unit=r.unit;
+    if(r.cnt!=null){p.cnt+=r.cnt; p.cw=p.cw||r.cword;}
+    if(!p.pl.has(r.place)) p.pl.set(r.place,{qty:0,cnt:0,cw:'',lots:[]});
+    const q=p.pl.get(r.place); q.qty+=r.qty; q.lots.push(r);
+    if(r.cnt!=null){q.cnt+=r.cnt; q.cw=q.cw||r.cword;}
+  }
+  const sv = $('#fs').value;
+  const prods=[...m.values()].sort((a,b)=>
+    sv==='name' ? a.name.localeCompare(b.name,'th')
+  : sv==='code' ? a.code.localeCompare(b.code,'th')
+  : b.qty-a.qty);
+  const total=list.reduce((s,r)=>s+r.qty,0);
+
+  return HEAD + prods.map(p=>{
+    const pls=[...p.pl.entries()].sort((a,b)=>b[1].qty-a[1].qty);
+    const lots=pls.reduce((s,[,v])=>s+v.lots.length,0);
+    return `<details class="p"><summary><div class="r">
+      <div class="t"><div class="name"><span class="arw">▶</span>${esc(p.name)}</div>
+        <div class="meta"><span class="cd">${esc(p.code)}</span> · ${[...p.firms].map(firmTagInline).join(' ')} · ${pls.length} สถานที่ · ${lots} Lot</div></div>
+      ${cells(p.unit?esc(p.unit):'—', p.cnt?fmt(p.cnt)+' '+esc(p.cw):'—', fmt(p.qty))}
+    </div></summary>` +
+    pls.map(([pn,v])=>`<details class="w"><summary><div class="r">
+        <div class="t"><div class="name"><span class="arw">▶</span>${esc(pn)}</div>
+          <div class="meta">${v.lots.length} Lot</div></div>
+        ${cells('', v.cnt?fmt(v.cnt)+' '+esc(v.cw):'—', fmt(v.qty))}
+      </div></summary><div class="lots">` +
+      v.lots.sort((a,b)=>b.qty-a.qty).map(l=>`<div class="r">
+        <div class="t"><span class="lot">Lot ${esc(l.lot)}</span>
+          ${l.zone?`<span class="tag zn">${esc(l.zone)}</span>`:''}${firmTag(l.firm)}</div>
+        ${cells(l.unit?esc(l.unit):'—', l.cnt!=null?fmt(l.cnt)+' '+esc(l.cword):'—', fmt(l.qty))}
+      </div>`).join('') + `</div></details>`).join('') + `</details>`;
+  }).join('') +
+  `<div class="foot"><span>รวม ${fmt(prods.length)} สินค้า</span><span class="num">${fmt(total)} กก.</span></div>`;
+}
+
+function viewFlat(list){
+  if(!list.length) return '<div class="none">ไม่พบรายการตามเงื่อนไขที่เลือก</div>';
+  const total=list.reduce((s,r)=>s+r.qty,0);
+  return HEAD + list.map(r=>`<div class="r" style="border-bottom:1px solid var(--line2)">
+    <div class="t"><div class="name">${esc(r.name)}</div>
+      <div class="meta"><span class="cd">${esc(r.code)}</span> · <span class="lot">Lot ${esc(r.lot)}</span><br>
+        <span style="color:var(--place);font-weight:600">${esc(r.place)}</span>${r.zone?` · <span style="color:var(--zoneC)">${esc(r.zone)}</span>`:''} · ${firmTagInline(r.firm)}</div></div>
+    ${cells(r.unit?esc(r.unit):'—', r.cnt!=null?fmt(r.cnt)+' '+esc(r.cword):'—', fmt(r.qty))}
+  </div>`).join('') +
+  `<div class="foot"><span>รวม ${fmt(list.length)} Lot</span><span class="num">${fmt(total)} กก.</span></div>`;
+}
+
+function render(){
+  const list=rows(), total=list.reduce((s,r)=>s+r.qty,0);
+  $('#gt').textContent=fmt(total);
+  $('#gp').textContent=fmt(new Set(list.map(r=>r.name+'||'+r.code)).size);
+  $('#gl').textContent=fmt(list.length);
+  $('#gm').textContent=fmt(list.filter(r=>r.in||r.out).length);
+  $('#view').innerHTML = tab===1 ? viewGroup(list) : viewFlat(list);
+}
+['q','fz','ff','fs'].forEach(id=>{const e=document.getElementById(id);e.oninput=render;e.onchange=render;});
+$('#t1').onclick=()=>{tab=1;$('#t1').classList.add('on');$('#t2').classList.remove('on');render();};
+$('#t2').onclick=()=>{tab=2;$('#t2').classList.add('on');$('#t1').classList.remove('on');render();};
+render();
+</script>
+</body>
+</html>
